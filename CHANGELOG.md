@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-18
+
+### Added
+
+- Added the MIT-licensed Wally package `thomasssb1/behaviour-tree`.
+
 ### Changed
 
 - Skip diagnostic formatting and logger calls below the configured tree debug level while preserving enabled messages.

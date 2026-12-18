@@ -4,22 +4,34 @@ An extensible, configurable behaviour tree module useful for creating complex NP
 
 ## Getting Started
 
-For repeatable performance comparisons, see the [benchmark setup](Benchmarks/README.md). It builds an isolated Studio place containing baseline and candidate snapshots and records paired timings and mechanism counts.
+Add BehaviourTree to the `[dependencies]` section of your project's [Wally](https://wally.run/) manifest.
 
-Import BehaviourTree like so,
+```toml
+[dependencies]
+BehaviourTree = "thomasssb1/behaviour-tree@0.1.1"
+```
+
+Run `wally install` from your project root. If your Rojo project maps the generated `Packages` folder to `ReplicatedStorage.Packages`, you can create a tree with the following code.
 
 ```lua
+local Packages = game:GetService("ReplicatedStorage").Packages
 local BT = require(Packages.BehaviourTree)
+local tree = BT.new()
 ```
 
 <details>
     <summary>For developer builds</summary><br>
 
-> Run `test.project.json` when using Rojo in order to load the files into roblox studio.
->
-> ```zsh
-> rojo serve ./test.project.json
-> ```
+Run `rojo serve ./test.project.json` to load the library and tests into Roblox Studio. See the [benchmark setup](https://github.com/red-shock/behaviour-tree/tree/master/Benchmarks) for repeatable performance comparisons.
+
+</details>
+
+<details>
+    <summary>Publishing a release</summary><br>
+
+Update the version in `wally.toml` and add a matching entry to `CHANGELOG.md`. Run `wally package --list` to review the files. Once the changes are on `master`, push a tag named `v` followed by the package version.
+
+GitHub Actions runs the tests, checks the tag against `wally.toml`, creates the GitHub release and publishes to Wally. To rotate the `WALLY_AUTH_TOKEN` Actions secret, run `wally login` as the package owner and use the public registry token from `~/.wally/auth.toml`.
 
 </details>
 

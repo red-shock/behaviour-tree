@@ -79,6 +79,15 @@ jobs:
       - name: Install tools
         run: foreman install
 
+      - name: Verify Wally version matches the release tag
+        shell: bash
+        run: |
+          version=$(wally manifest-to-json | jq -er '.package.version')
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Expected tag v$version for the version in wally.toml"
+            exit 1
+          fi
+
       - name: Build RBXM
         run: rojo build -o BehaviourTree.rbxm
 
@@ -89,3 +98,13 @@ jobs:
           name: Release ${{ github.ref_name }}
           body: ${{ needs.verify_tag.outputs.changelog }}
           files: BehaviourTree.rbxm
+
+      - name: Publish to Wally
+        shell: bash
+        env:
+          WALLY_AUTH_TOKEN: ${{ secrets.WALLY_AUTH_TOKEN }}
+        run: |
+          wally login --token "${WALLY_AUTH_TOKEN:?Set the WALLY_AUTH_TOKEN repository secret}"
+          # Wally 0.3.2 exits successfully even when the registry rejects the upload.
+          wally publish | tee "$RUNNER_TEMP/wally-publish.log"
+          grep -Fxq 'Package published successfully!' "$RUNNER_TEMP/wally-publish.log"
