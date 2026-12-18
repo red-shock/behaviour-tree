@@ -1,7 +1,12 @@
 [package]
 name = "thomasssb1/behaviour-tree"
-version = "0.1.0"
+version = "0.1.1"
+description = "Behaviour trees for Roblox NPCs with actions, conditions, control nodes and decorators."
+authors = ["Thomasssb1"]
+license = "MIT"
 registry = "https://github.com/UpliftGames/wally-index"
 realm = "shared"
+exclude = ["*"]
+include = ["BehaviourTree", "BehaviourTree/*.luau", "default.project.json", "wally.toml", "README.md", "LICENSE"]
 
 [dependencies]

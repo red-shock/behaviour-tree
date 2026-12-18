@@ -29,6 +29,15 @@ jobs:
       - name: Install tools
         run: foreman install
 
+      - name: Check Wally package
+        run: |
+          wally package --output "$RUNNER_TEMP/package.zip"
+          unzip -q "$RUNNER_TEMP/package.zip" -d "$RUNNER_TEMP/package"
+          diff wally.toml "$RUNNER_TEMP/package/wally.toml"
+          diff LICENSE "$RUNNER_TEMP/package/LICENSE"
+          diff -r BehaviourTree "$RUNNER_TEMP/package/BehaviourTree"
+          rojo build "$RUNNER_TEMP/package/default.project.json" -o "$RUNNER_TEMP/BehaviourTree.rbxm"
+
       - name: Lint
         run: |
           selene generate-roblox-std
